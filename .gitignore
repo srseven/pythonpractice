@@ -10,3 +10,18 @@ $RECYCLE.BIN/
 
 # Windows shortcuts
 *.lnk
+
+# Virtual environment
+.venv/
+venv/
+
+# Secrets — NEVER commit these
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.idea/
