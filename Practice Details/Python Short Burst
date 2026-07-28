@@ -1,0 +1,116 @@
+# Python Short-Burst Plan
+
+### Getting to "fluent enough to start the AI roadmap"
+
+> **Who this is for:** an experienced engineer (Java, SQL, real systems) who needs Python *fluency* and the specific idioms AI work uses — **not** a beginner relearning fundamentals.
+>
+> **Goal:** remove the friction that would slow you down in Phase 1 of the AI Engineering Roadmap. You're porting an existing engineering brain into Python idioms + the libraries AI leans on. You are **not** learning to code.
+>
+> **Duration:** ~2 weeks — but this is a **ceiling, not a target**. If your Python is better than you feared, cut it short and start Phase 1 early. The AI projects themselves keep teaching Python in context.
+>
+> **Method:** *write* code, don't just read it. For every topic, type small examples yourself and run them. Reading Python and writing Python are different skills — warm up the writing muscle before Phase 1.
+
+---
+
+## The one rule
+
+**The moment you can comfortably read and write the patterns below, STOP and start Phase 1.**
+Do not let this on-ramp expand into its own project. It exists only to get the language out of your way.
+
+---
+
+## Days 1–2 — Core Python Fluency & Idioms
+
+Coming from Java, the trap is writing "Java-in-Python." Close that gap first.
+
+- [ ] **Pythonic idioms** — list/dict/set comprehensions, unpacking, `enumerate`, `zip`, f-strings, context managers (`with`). These are *everywhere* in AI code; not knowing them makes you slow to read others' code.
+- [ ] **Data structures fluency** — dicts and lists deeply (you'll live in these), plus sets and tuples. **Nested JSON-shaped data (dicts/lists inside dicts/lists) is the lingua franca of LLM APIs** — get very comfortable navigating and building it.
+- [ ] **Functions properly** — `*args` / `**kwargs`, default arguments, keyword arguments, returning multiple values. AI libraries use these heavily in their APIs.
+
+> **✅ Checkpoint:** you can read a chunk of idiomatic Python without mentally translating it from Java.
+
+---
+
+## Days 3–4 — Type Hints & Pydantic
+
+Disproportionately important for AI work. This is a real gap-closer.
+
+- [ ] **Type hints** — `str`, `int`, `list[str]`, `dict[str, Any]`, `Optional`, `Union`. Coming from Java's static typing, this will feel natural and even comforting. AI codebases use type hints pervasively.
+- [ ] **Pydantic** — **the big one.** A data-validation library used *everywhere* in modern AI/LLM tooling, especially for **structured outputs** (forcing a model to return typed, validated data).
+  - [ ] Define a `BaseModel`.
+  - [ ] Validate data against it.
+  - [ ] Parse JSON into it.
+  - Shows up in **Phase 1 AND Phase 2** of the roadmap — front-loading it pays off immediately.
+
+> **✅ Checkpoint:** you can define a Pydantic model and use it to validate/parse a nested JSON structure.
+
+---
+
+## Days 5–6 — Async / await & Concurrency
+
+The most likely real gap from a classic backend background. Matters because **LLM apps are I/O-bound** — they spend most of their time waiting on API calls and retrieval, and async is how you handle that efficiently.
+
+- [ ] `async def`, `await`, the basic event-loop mental model.
+- [ ] Running multiple async calls concurrently (`asyncio.gather`) — e.g. firing several model/retrieval calls at once instead of sequentially.
+- [ ] Knowing **when async matters and when it doesn't** (don't over-apply it).
+
+> Don't go deep into coroutine theory. You need *working* comfort, not expertise — enough to read and write async LLM-client code without confusion.
+
+> **✅ Checkpoint:** you can write an async function that makes two (mocked) API calls concurrently and combines the results.
+
+---
+
+## Days 7–8 — APIs, Environment & Project Hygiene
+
+You know this conceptually from enterprise integration — this is just mapping it to Python conventions.
+
+- [ ] **`requests`** (sync) and **`httpx`** (async) for HTTP — AI is mostly calling model APIs over HTTP, so this is your bread and butter. You understand REST deeply; just learn the Python idioms.
+- [ ] **Handling API responses** — parsing JSON, error handling, retries, rate limits (your integration instincts fully transfer).
+- [ ] **Environment & secrets** — `.env` files, `python-dotenv`, `os.environ`. You'll store API keys this way. Same hygiene you know, different mechanics.
+- [ ] **Project structure** — virtual environments (`venv` or `uv`), dependency management (`pip`/`requirements.txt`, or `uv`/`poetry`), a clean folder layout. Get a repeatable "new project" setup you can spin up fast.
+
+> **✅ Checkpoint:** you can spin up a fresh project with a virtual environment, call a real public API, load a key from `.env`, and handle the response cleanly.
+
+---
+
+## Days 9–10 — Consolidation: One Small Integrative Build
+
+**Don't add new topics.** Tie everything together with one tiny project that doubles as the warm-up for Phase 0/1 of the AI roadmap.
+
+> 🛠️ **Build:** a small command-line tool that:
+> - calls a real LLM API (Anthropic, OpenAI, or an open model),
+> - sends a prompt with some **injected context**,
+> - forces the response into a **Pydantic-validated structured output**,
+> - handles **errors and rate limits**,
+> - loads the key from **`.env`**,
+> - and does it **async**.
+>
+> ~100 lines.
+
+This is deliberately identical to the **Phase 0 milestone** in the AI roadmap — so this burst flows *directly* into Phase 1 with no gap. You finish already standing at the start of the real journey.
+
+> **✅ Final checkpoint:** the tool runs, and you understand every line you wrote. Commit it to GitHub with a README.
+
+---
+
+## Deliberately SKIP (don't let these eat your time)
+
+- ❌ **OOP deep-dives** — you know OOP from Java; light Python class syntax is enough. You'll rarely write heavy class hierarchies in AI app code.
+- ❌ **Writing complex decorators** — recognizing and *using* `@` decorators from libraries is enough; you don't need to author them yet.
+- ❌ **Metaclasses, advanced generators, full standard-library tours** — irrelevant for now.
+- ❌ **NumPy / Pandas** — only if/when a specific project needs it, not preemptively. Your roadmap is app/infra-focused, so you may not need Pandas deeply at all.
+- ❌ **Web frameworks (FastAPI/Flask)** — you'll pick up FastAPI naturally when you deploy in Phase 4. Don't front-load it.
+
+---
+
+## The meta-advice
+
+- **Two weeks is a ceiling, not a target.** Breezing through on day 3? Cut it short, start Phase 1. The AI projects teach Python in context — the best way to learn it anyway.
+- **The purpose is only to remove friction** so Phase 1 isn't fighting the *language* and the *AI concepts* at the same time. Once the language isn't in your way, get out of the burst and into the real work.
+- **Same spirit as everything else:** this is warming up an engine you already have, not building one from scratch. A short, light on-ramp — done from **curiosity, not grind** — and then into the part that actually matters.
+
+---
+
+### One-line summary
+
+> You're not learning Python. You're spending ~2 weeks removing friction — idioms, type hints, **Pydantic**, **async**, API/project hygiene — so that when you hit Phase 1 of the AI roadmap, the language is invisible and you can focus entirely on the AI. The final build *is* the first step of the roadmap. Then you're off.

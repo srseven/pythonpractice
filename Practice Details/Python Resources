@@ -1,0 +1,127 @@
+# Python Short-Burst — Curated Resources
+
+### The single best resource for each sub-area
+
+> **Companion to:** `Python_Short_Burst_Plan.md`. This maps each area of the burst to the best current resource(s) I could find, chosen for someone who **already programs** (Java/enterprise background) and needs *fluency*, not fundamentals.
+>
+> **How to use this:** don't consume all of it. For each area, pick the ONE resource that matches how you like to learn (book / interactive / video / reference), use it just enough to hit the burst checkpoint, then move on. More resources ≠ faster.
+>
+> ⚠️ **On links & versions:** the tooling world moves fast. These were current at time of writing, but if a link is stale or a tool has moved on, the *category* still holds — search for the current best example of it. Reassess yearly.
+
+---
+
+## 0. The one book to own (covers most of the burst)
+
+**📘 *Fluent Python* (2nd ed.) — Luciano Ramalho** *(O'Reilly)*
+This is the single best fit for your exact situation. Its whole premise is that experienced programmers "try to bend Python to fit patterns they learned from other languages, and never discover Python's real features" — which is precisely the Java-to-Python trap. It teaches idiomatic, effective Python for people who already know how to program.
+
+- **Best for:** Days 1–2 (idioms) and Days 3–4 (type hints), and a reference you'll keep for years.
+- **Not for:** step-by-step beginner projects (you don't need those).
+- **Alternative if you want "90 discrete tips" format:** ***Effective Python* by Brett Slatkin** — 90 specific "items" (e.g. best practices) from a Google Python-infra engineer. Read in any order; excellent for leveling up code quality fast.
+
+> If you buy one thing for this whole burst, make it *Fluent Python*. It's not strictly necessary (the free resources below cover everything), but it's the highest-quality single source for an experienced dev.
+
+---
+
+## 1. Days 1–2 — Core Python Fluency & Idioms
+
+Coming from Java, you want the *diff*, not a from-scratch course.
+
+- **📄 Fast bridge (free):** "Python for the Busy Java Developer" (Deepak Sarda) or the free Medium guide *"Learning Python: A Quick Guide for Experienced Java Developers"* — both skip intro-programming and go straight to the Java→Python differences (no semicolons, indentation, idioms). Perfect quick on-ramp.
+- **📘 Depth (best):** *Fluent Python* chapters on data structures and functions-as-objects.
+- **🏋️ Practice (this is the key part):** **Exercism (Python track)** — free, and specifically praised for building *idiomatic* fluency with human mentor feedback on your code. Its whole value is catching "you wrote Java in Python" and teaching you the Pythonic way. Use it as your **craftsmanship drill** for these two days — do a handful of exercises, read the mentor/community solutions, absorb the idioms.
+  - *Codewars* is a fine alternative for repetition/refactoring drills if you prefer puzzles.
+
+> **The move:** skim a Java→Python bridge to get oriented (1–2 hrs), then spend the rest of the time on **Exercism** writing real idiomatic Python. Reading about idioms < writing them under feedback.
+
+---
+
+## 2. Days 3–4 — Type Hints & Pydantic ⭐ (highest-priority area)
+
+This is the area most worth a genuinely good resource, because Pydantic is everywhere in AI tooling.
+
+**Type hints:**
+- **📄 Free, focused:** search "Modern Python Typing 2026" (itsourcecode / tutorialQ both have current guides) — covers `list[str]`, `dict[str, Any]`, `Optional`, `Union`, `Annotated`. You'll find this natural coming from Java's static typing.
+- Or the typing chapter in *Fluent Python*.
+
+**Pydantic (the big one) — best options:**
+- **📄 Best written tutorial (hands-on, production-oriented):** **DataCamp — *"Pydantic: A Guide With Practical Examples"*** — starts from your first model and progresses through nested data validation, custom validators, and framework integration. Has an accompanying video. Practical and well-paced.
+- **📄 Best reference guide (comprehensive, v2):** ***"Pydantic: The Complete Guide for 2026"*** (DevToolbox) — covers `BaseModel`, field constraints, custom validators, nested models, serialization, `pydantic-settings`, all in **Pydantic v2** syntax. Use as a lookup reference while building.
+- **📕 Official docs:** Pydantic's own documentation is genuinely good — the authoritative source, especially for v2 specifics.
+- **🎥 If you prefer video:** search "Pydantic Tutorial for Beginners" on YouTube (several current 2025–2026 walkthroughs).
+
+> **Focus for your goal:** nail `BaseModel`, field types/constraints, nested models, and **parsing JSON into a model** + **validation errors**. That's the 20% you'll use 80% of the time for structured LLM outputs. You do NOT need generics/computed-fields depth yet.
+>
+> **Note:** make sure any resource uses **Pydantic v2** (the Rust-core rewrite) — v1 syntax differs and is outdated.
+
+---
+
+## 3. Days 5–6 — Async / await & Concurrency ⭐ (your likeliest real gap)
+
+The other area genuinely worth a top-tier resource, since it's the biggest departure from classic backend work.
+
+- **📄 Best deep tutorial (the gold standard):** **Real Python — *"Python's asyncio: A Hands-On Walkthrough"*** — the most respected treatment. Explains coroutines, the event loop, and non-blocking I/O clearly, with the conceptual model you need (not just syntax). Start here.
+- **📄 Best "patterns & pitfalls" companion (2026):** DEV Community — *"Mastering Python Async Patterns: A Complete Guide to asyncio in 2026"* — focuses on the practical patterns and the **subtle mistakes to avoid**, which is exactly what saves you time. Pairs well with Real Python's foundations.
+- **📄 Best quick, example-driven (APIs/scraping/DB):** tutorials.technology's 2026 asyncio guide — concrete examples of concurrent API calls, which is *literally* the LLM use case (fire N model calls at once).
+- **📘 If you want book depth:** *Asynchronous Programming in Python* (Nicolas Bohorquez, Packt, 2025) — comprehensive, real-world async including API calls and DB ops.
+- **🎥 Video:** search "Python AsyncIO Complete Guide with Animations" (YouTube) — the animated explanations make the event-loop model click.
+
+> **The critical 20% for AI work:** understand `async def` / `await` / the event loop, use **`asyncio.gather()`** to run calls concurrently, and know the three classic traps: (1) don't use blocking `requests` in async — use **`httpx`**; (2) don't use `time.sleep` — use `asyncio.sleep`; (3) `asyncio.run()` only at the top level. Nail those and you're set for Phase 1.
+>
+> Don't over-study coroutine internals — you want *working* comfort, not a PhD.
+
+---
+
+## 4. Days 7–8 — APIs, Environment & Project Hygiene
+
+You know the concepts (REST, secrets, deployment hygiene) — this is just Python mechanics.
+
+- **HTTP clients:**
+  - **`httpx`** (async-capable) — **official docs** are clear and the best source. This is your primary tool since LLM calls are HTTP.
+  - `requests` — the classic sync library; its docs are the reference, but you likely already grok it.
+- **Environment & secrets:** `python-dotenv` — the README/docs cover the whole workflow (`.env` → `os.environ`). Trivial for you; 20 minutes.
+- **Project setup & dependency management (modern):**
+  - **`uv`** — the fast, modern all-in-one (envs + dependencies + packaging), rapidly becoming the 2026 default. Search "How to use uv 2026" (itsourcecode has a current guide). Worth adopting fresh rather than learning old `pip`/`venv` habits — though know `pip`/`requirements.txt` too since it's everywhere.
+  - `poetry` is the other common modern option if you encounter it.
+
+> **The move:** set up **one repeatable project skeleton** you can `uv`-init in seconds — virtual env, dependencies, `.env` for keys, clean folders. Reuse it for every AI project after. This is a 1–2 hour investment that pays back constantly.
+
+---
+
+## 5. Days 9–10 — Consolidation Build (no new resources)
+
+**Don't reach for new tutorials here.** This is where you *apply* everything into the ~100-line CLI tool (the Phase 0 milestone): real LLM API call + injected context + Pydantic-validated structured output + error/rate-limit handling + `.env` + async.
+
+The only docs you'll touch:
+- Your chosen **model provider's official SDK docs** (Anthropic / OpenAI / open-model serving) — for the actual API call.
+- Back-reference the **Pydantic** and **asyncio** resources above as needed.
+
+> If you want a bridge that teaches Python *and* starts the AI journey in the same projects, the **KDnuggets "7 Real-World Python Projects to Build in 2026"** guides (with GitHub repos + live demos) map directly onto Phase 1/2 of the AI roadmap. Optional, but efficient.
+
+---
+
+## Optional: if you'd rather have a single structured course
+
+If you prefer one guided spine over assembling resources:
+
+- **🎓 *100 Days of Code: Python* — Angela Yu (Udemy):** project-a-day structure, huge and well-regarded. **Skip the early beginner days** — jump to where it challenges you. Best if you like momentum from daily shipping.
+- **🎓 Google *Automation with Python* (Coursera):** free to audit, practical/automation-focused, skips toward *doing*.
+
+> For someone with your background, I'd still lean **curated resources + Exercism + real projects** over a full beginner course — you'll move faster not sitting through fundamentals you have. But a course is a fine scaffold if self-direction feels harder to sustain.
+
+---
+
+## Priority summary — if you're short on time
+
+The two areas that genuinely need a great resource (your real gaps + highest AI relevance):
+
+1. **⭐ Pydantic** → DataCamp tutorial (learn) + official docs (reference). *Because it's everywhere in AI tooling.*
+2. **⭐ async/await** → Real Python walkthrough (foundations) + the 2026 patterns guide (pitfalls). *Because it's your biggest departure from classic backend.*
+
+Everything else, you'll mostly absorb by *doing* — lean on **Exercism** for idioms and your existing knowledge for the rest. And if you buy one book, ***Fluent Python*** is the one.
+
+---
+
+### One-line summary
+
+> Two areas deserve real study — **Pydantic** and **async** — because they're your genuine gaps and the most AI-relevant. Use *Fluent Python* + Exercism to sharpen idioms, learn the modern project stack (`uv`, `httpx`, `dotenv`) in an afternoon, and let the Day 9–10 build fuse it all into the first step of your AI roadmap. Pick one resource per area, hit the checkpoint, move on.
